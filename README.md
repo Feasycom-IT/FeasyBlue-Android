@@ -3,7 +3,7 @@
 FeasyBlue 是飞易通蓝牙模块的配置、透传与升级 App。蓝牙协议与设备操作能力由 **FeasyBlueLibrary** 提供；本仓库**不包含 FeasyBlueLibrary 源码**，只以预编译 **AAR** 形式放在应用模块：
 
 ```text
-feasyblue/libs/FeasyBlueLibrary-3.6.0.9.aar
+feasyblue/libs/FeasyBlueLibrary-3.6.0.10.aar
 ```
 
 > FeasyBlue Android app source. The BLE/SPP/WiFi/TCP/OTA layer is provided by FeasyBlueLibrary as a prebuilt AAR (both `arm64-v8a` and `armeabi-v7a` native libraries are bundled inside). The SDK source is not included in this repository.
@@ -14,11 +14,11 @@ feasyblue/libs/FeasyBlueLibrary-3.6.0.9.aar
 
 | 版本        | 文件                                                   | 大小                        | SHA-256                                                            |
 | --------- | ---------------------------------------------------- | ------------------------- | ------------------------------------------------------------------ |
-| `3.6.1.2` | [apk/FeasyBlue3.6.1.2_2026-11-26.apk](apk/FeasyBlue3.6.1.2_2026-11-26.apk) | 16,682,920 B（约 15.91 MiB） | `98AC65B988A25F298F189D9F01493627A6ACBD3A6F2F49219BB73C4D58DEBFFA` |
+| `3.6.1.3` | [apk/FeasyBlue3.6.1.3_2026-12-07.apk](apk/FeasyBlue3.6.1.3_2026-12-07.apk) | 16,682,920 B（约 15.91 MiB） | `0535C43FD4D7BF19A157CCA97904165F01D7CA7B0FAEE7C426990E4F0783F862` |
 
 - 适用系统：Android 10 及以上（`minSdk 29`）；
 - APK 为当前示例 App 的构建产物，正式发布前请核对签名和版本；
-- 当前应用版本为 `3.6.1.2`，SDK 内部 `BuildConfig.VERSION_NAME` 为 `3.6.0.9`。
+- 当前应用版本为 `3.6.1.3`，SDK 内部 `BuildConfig.VERSION_NAME` 为 `3.6.0.10`。
 
 ---
 
@@ -30,13 +30,13 @@ feasyblue/libs/FeasyBlueLibrary-3.6.0.9.aar
 
 ```text
 feasyblue/libs/
-└── FeasyBlueLibrary-3.6.0.9.aar
+└── FeasyBlueLibrary-3.6.0.10.aar
 ```
 
 AAR 内部结构：
 
 ```text
-FeasyBlueLibrary-3.6.0.9.aar
+FeasyBlueLibrary-3.6.0.10.aar
 ├── classes.jar
 ├── jni/arm64-v8a/libFeasyBlueLibrary.so
 ├── jni/armeabi-v7a/libFeasyBlueLibrary.so
@@ -46,11 +46,15 @@ FeasyBlueLibrary-3.6.0.9.aar
 
 接入方在自己的 App 中使用时，把 **这一个 AAR** 复制到 `app/libs/` 即可，不需要再单独拷贝 `.so`。
 
-当前 `FeasyBlueLibrary-3.6.0.9.aar` 校验值：
+> 仓库同时保留 `3.6.0.9`，供公开 App 源码快照构建；新接入请使用 `3.6.0.10`。
 
-- 大小：447,616 B
-- SHA-256：`89174CCB6C388DD4900AB753926F341D015341CD11D643360F896547743B6AA4`
+当前 `FeasyBlueLibrary-3.6.0.10.aar` 校验值：
+
+- 大小：448,005 B
+- SHA-256：`BF58305FA539F7AE15BAD0E77942FEF3026516BC3C75FFCA3F06EBF746A694C3`
 - 16 KB 页对齐：已适配，两个 ABI 的 `libFeasyBlueLibrary.so` 所有 LOAD 段 `p_align = 0x4000`
+
+> **3.6.0.10 变更**：SPP 新增配对成功回调 `bonded(BluetoothDevice)` 与配对失败/取消回调 `bondFailed()`；修复 `ACTION_BOND_STATE_CHANGED` 读取 previous 状态导致 `bondIng()` 时机错误；`BONDED -> NONE` 不再误报失败；AAR 公开 API 无破坏性变更。
 
 > **3.6.0.9 变更**：SPP 扫描不再把已配对的 BLE 设备混入结果（`startScan` / `getBondDevices` 过滤 `DEVICE_TYPE_LE`，`ACTION_FOUND` 排除 LE 设备）；修复 Android 13+ 收不到经典蓝牙发现广播的问题（扫描期间使用 `RECEIVER_EXPORTED` 注册接收器，停止扫描立即注销）；AAR 公开 API 无破坏性变更。
 
@@ -69,7 +73,7 @@ android {
 }
 
 dependencies {
-    implementation files('libs/FeasyBlueLibrary-3.6.0.9.aar')
+    implementation files('libs/FeasyBlueLibrary-3.6.0.10.aar')
 
     // AAR 不自带 POM，以下依赖需要接入方提供
     implementation "org.jetbrains.kotlin:kotlin-stdlib:2.0.0"
@@ -102,7 +106,7 @@ dependencies {
 
 Windows 使用 `gradlew.bat`。
 
-如果需要重新生成 `FeasyBlueLibrary-3.6.0.9.aar`，请在包含 `FeasyBlueLibrary` 源码的项目工程中执行 `./gradlew :FeasyBlueLibrary:assembleRelease`，然后替换 `feasyblue/libs/` 下的 AAR。
+如果需要重新生成 `FeasyBlueLibrary-3.6.0.10.aar`，请在包含 `FeasyBlueLibrary` 源码的项目工程中执行 `./gradlew :FeasyBlueLibrary:assembleRelease`，然后替换 `feasyblue/libs/` 下的 AAR。
 
 ---
 
@@ -111,9 +115,9 @@ Windows 使用 `gradlew.bat`。
 | 项                  | 值                         |
 | ------------------ | ------------------------- |
 | applicationId      | `com.feasycom.feasyblue`  |
-| versionName        | `3.6.1.2`                 |
-| versionCode        | `3612`                    |
-| SDK BuildConfig    | `3.6.0.9 / 67`            |
+| versionName        | `3.6.1.3`                 |
+| versionCode        | `3613`                    |
+| SDK BuildConfig    | `3.6.0.10 / 68`            |
 | SDK minSdk         | `29`（Android 10）           |
 | SDK compileSdk     | `36`                      |
 | App minSdk / targetSdk | `29` / `36`           |
@@ -138,14 +142,15 @@ Windows 使用 `gradlew.bat`。
 ```text
 .
 ├── apk/
-│   └── FeasyBlue3.6.1.2_2026-11-23.apk
+│   └── FeasyBlue3.6.1.3_2026-12-07.apk
 ├── docs/
 │   ├── FeasyBlue使用文档.md
 │   └── FeasyBlue_Integration_Guide_EN.md
 ├── feasyblue/
 │   ├── build.gradle
 │   ├── libs/
-│   │   └── FeasyBlueLibrary-3.6.0.9.aar
+│   │   ├── FeasyBlueLibrary-3.6.0.9.aar    # 旧版：公开 App 源码快照引用
+│   │   └── FeasyBlueLibrary-3.6.0.10.aar   # 当前 SDK
 │   └── src/main/...
 ├── build.gradle
 ├── settings.gradle          # 只包含 :feasyblue

@@ -816,7 +816,9 @@ Common `type`/`status` values for `atCommandCallBack`:
 | `sppPeripheralConnected(BluetoothDevice device, ConnectType type)` | SPP connection established. |
 | `sppPeripheralDisconnected(String address)` | SPP disconnected. |
 | `connectToModifyFail()` | Parameter-mode connection failed. |
-| `bondIng()` | Bonding in progress. |
+| `bondIng()` | Bonding started. |
+| `bonded(BluetoothDevice device)` | Bonding succeeded. |
+| `bondFailed()` | Bonding failed or was cancelled by the user. |
 | `connectSuccess()` / `connectFailed()` | Connection result. |
 | `packetSend(address, strValue, hexString, data)` | Send callback. |
 
@@ -948,7 +950,7 @@ api.connect(device.address)
 api.send(byteArrayOf(0x01, 0x02))
 ```
 
-SPP usually requires bonding first. The bonding process may trigger `bondIng()`. Rely on `sppPeripheralConnected` / `sppPeripheralDisconnected` for connection results.
+SPP usually requires bonding first. Bonding start triggers `bondIng()`, success triggers `bonded(device)`, and failure/cancellation triggers `bondFailed()`. Rely on `sppPeripheralConnected` / `sppPeripheralDisconnected` for connection results.
 
 ### 6.5 SPP OTA / SDP
 

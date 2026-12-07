@@ -816,7 +816,9 @@ FirmwareHttpSdk.stopServer()
 | `sppPeripheralConnected(BluetoothDevice device, ConnectType type)` | SPP 连接成功 |
 | `sppPeripheralDisconnected(String address)` | SPP 断开 |
 | `connectToModifyFail()` | 参数模式连接失败 |
-| `bondIng()` | 正在配对 |
+| `bondIng()` | 开始配对 |
+| `bonded(BluetoothDevice device)` | 配对成功 |
+| `bondFailed()` | 配对失败或用户取消 |
 | `connectSuccess()` / `connectFailed()` | 连接结果 |
 | `packetSend(address, strValue, hexString, data)` | 发送回调 |
 
@@ -948,7 +950,7 @@ api.connect(device.address)
 api.send(byteArrayOf(0x01, 0x02))
 ```
 
-SPP 通常需要先配对；配对过程可能触发 `bondIng()`。连接结果以 `sppPeripheralConnected` / `sppPeripheralDisconnected` 为准。
+SPP 通常需要先配对；配对开始回调 `bondIng()`，成功回调 `bonded(device)`，失败或取消回调 `bondFailed()`。连接结果以 `sppPeripheralConnected` / `sppPeripheralDisconnected` 为准。
 
 ### 6.5 SPP OTA / SDP
 
